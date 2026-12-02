@@ -1,0 +1,20 @@
+name: DG-Craft
+version: 1.0.0
+main: id.biz.dgvps.dgcraft.DGCraft
+api-version: '1.21'
+author: DGVPS
+description: DG Craft single-world OpenWorld survival foundation
+commands:
+  admin:
+    description: Console-only command to grant DG Craft admin access
+    usage: /admin <minecraft_username>
+  dg:
+    description: Open the DG Craft information menu
+    usage: /dg
+  coins:
+    description: Show your DG Craft coin balance
+    usage: /coins
+permissions:
+  dgcraft.admin:
+    description: DG Craft administrator access
+    default: op
