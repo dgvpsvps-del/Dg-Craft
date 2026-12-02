@@ -1,40 +1,26 @@
 # DG Craft
 
-Single-world Minecraft survival server plugin for Paper.
-
-## Features
-- One world: `openworld` (no SMP/PvP/OneBlock mode selector).
-- Java server foundation with Bedrock crossplay support when Geyser and Floodgate are installed separately.
-- Console-only `admin <minecraft_username>` command. Grants are stored in the plugin config and survive restarts.
-- Main admin account: `NatStore123`.
-- Basic coin rewards for mining selected ores and defeating hostile mobs.
-- Action-bar HUD showing coordinates, Minecraft day and coins.
-- Basic `/dg` information menu and `/coins` balance command.
+Paper plugin starter for a single-world OpenWorld Minecraft server.
 
 ## Build
-Requires Java 21 and Maven.
+- Java 21
+- Paper API 1.21.4
+- Run: `mvn clean package`
+- Output: `target/DG-Craft-1.0.0.jar`
 
-```bash
-mvn clean package
-```
+## Included
+- Creates/loads the `openworld` world.
+- Main admin username: `NatStore123`.
+- Console-only command: `admin <minecraft_username>`; grants persistent DG Craft admin access.
+- `/dg` information menu and `/coins` balance.
+- Action-bar HUD with XYZ, in-game day and coins.
+- Coins for mining selected ores and defeating hostile mobs.
 
-The plugin JAR is created in `target/DG-Craft-1.0.0.jar`.
+## Not included yet
+This repository builds a plugin JAR, not a complete Pterodactyl server ZIP. Java/Bedrock crossplay requires separately installing Geyser and Floodgate. Playit.gg tunneling must be configured separately. Trader and medal-shop systems are not implemented in this starter.
 
-## Pterodactyl setup
-1. Use a Paper Minecraft Java server egg with Java 21.
-2. Put the built plugin JAR in the server's `plugins` folder.
-3. Restart the server.
-4. Set up Geyser and Floodgate separately for Bedrock access.
-5. Configure Playit.gg separately for public connectivity. Never put Playit tokens in this public repository.
-
-## Console admin command
-Run from the Pterodactyl console (without a slash):
-
-```
-admin Steve123
-```
-
-Players cannot use this command. The target username is saved in `plugins/DG-Craft/config.yml`.
-
-## Scope
-This repository contains the Paper plugin source, not a complete Minecraft server distribution or a preconfigured Pterodactyl server ZIP. Trader/medal-shop systems and Playit tunnel automation are not included yet.
+## Install
+1. Build with Java 21 and Maven.
+2. Copy the JAR from `target/` into the Paper server's `plugins/` folder.
+3. Start the server once. The plugin creates/loads `openworld`.
+4. Configure Geyser/Floodgate and Playit.gg separately if needed.
