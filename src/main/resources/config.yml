@@ -1,0 +1,4 @@
+admins: []
+coins: {}
+world:
+  name: openworld
